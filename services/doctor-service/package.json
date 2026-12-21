@@ -1,0 +1,24 @@
+
+{
+    "name": "doctor-service",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Doctor profiles, specialties and availability management",
+    "main": "server.js",
+    "scripts": {
+      "start": "node server.js",
+      "dev": "nodemon server.js"
+    },
+    "dependencies": {
+      "express": "^4.21.2",
+      "pg": "^8.13.1",
+      "dotenv": "^16.4.7",
+      "helmet": "^8.0.0",
+      "cors": "^2.8.5",
+      "zod": "^3.24.2"
+    },
+    "devDependencies": {
+      "nodemon": "^3.1.9"
+    }
+  }
+  

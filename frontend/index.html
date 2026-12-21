@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare 360 | Your Health, Our Priority</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f8fc;
+    color: #243447;
+}
+
+header {
+    background: white;
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #183b56;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #16a6a1;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #16a6a1;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-weight: 600;
+}
+
+.primary-btn {
+    background: #16a6a1;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #118b87;
+}
+
+.secondary-btn {
+    background: #e8f5f5;
+    color: #138d89;
+}
+
+.login-btn {
+    background: #183b56;
+    color: white;
+    white-space: nowrap;
+}
+
+.notification-bell {
+    position: relative;
+    background: transparent;
+    font-size: 23px;
+    padding: 5px 10px;
+}
+.notification-count {
+    position: absolute;
+    top: -3px;
+    right: 0;
+    background: #e76f51;
+    color: #ffffff;
+    border-radius: 12px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+
+.page-view {
+    display: none;
+}
+
+.page-view.active {
+    display: block;
+}
+
+.hero {
+    padding: 85px 8%;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #e5f7f6, #f1f7ff);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    color: #183b56;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+section {
+    padding: 55px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    color: #183b56;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #64748b;
+}
+
+.specialty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.specialty-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,.04);
+}
+
+.specialty-card .emoji {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.specialty-card h3 {
+    color: #183b56;
+    margin-bottom: 8px;
+}
+
+.specialty-card p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.dashboard-welcome {
+    padding: 45px 7%;
+    background: linear-gradient(120deg, #e5f7f6, #f1f7ff);
+}
+
+.dashboard-welcome h1 {
+    color: #183b56;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.dashboard-welcome p {
+    color: #64748b;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    padding: 35px 7%;
+}
+
+.quick-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.04);
+}
+
+.quick-card h3 {
+    color: #183b56;
+    margin-bottom: 10px;
+}
+
+.quick-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.doctor-search {
+    display: flex;
+    gap: 10px;
+    max-width: 550px;
+    margin: 0 auto 30px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7e0e9;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.doctor-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.doctor-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #e5f7f6;
+    color: #16a6a1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.doctor-card h3 {
+    color: #183b56;
+    margin-bottom: 7px;
+}
+
+.doctor-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.doctor-card button {
+    margin-top: 12px;
+    width: 100%;
+}
+
+.content-container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: #183b56;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #64748b;
+}
+
+.booking-panel {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 18px rgba(0,0,0,.06);
+}
+
+.booking-panel h2 {
+    color: #183b56;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.appointment-card,
+.notification-card {
+    background: white;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.04);
+}
+
+.appointment-card h3,
+.notification-card h3 {
+    color: #183b56;
+    margin-bottom: 10px;
+}
+
+.appointment-card p,
+.notification-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.status {
+    display: inline-block;
+    background: #e8f5f5;
+    color: #118b87;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.danger-btn {
+    background: #ffebee;
+    color: #c62828;
+    margin-top: 12px;
+}
+
+.empty-message {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    color: #64748b;
+    text-align: center;
+}
+
+.about-banner {
+    background: #e5f7f6;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.about-banner h1 {
+    color: #183b56;
+    margin-bottom: 15px;
+}
+
+.about-banner p {
+    color: #64748b;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+footer {
+    padding: 25px;
+    background: #183b56;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #183b56;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: transparent;
+    font-size: 23px;
+    padding: 3px 8px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.auth-switch span {
+    color: #16a6a1;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+@media(max-width: 850px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        gap: 14px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+
+@media(max-width: 550px) {
+    .hero {
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .doctor-search {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Healthcare<span>360</span></div>
+
+    <nav id="publicNav">
+        <a onclick="showPage('publicPage')">Home</a>
+        <a onclick="showPage('publicPage'); document.getElementById('specialties').scrollIntoView()">Specialties</a>
+        <a onclick="openAuth()">Find Doctors</a>
+        <a onclick="showPage('aboutPage')">About Us</a>
+    </nav>
+
+    <nav id="patientNav" style="display:none;">
+        <a onclick="showPage('dashboardPage')">Dashboard</a>
+        <a onclick="showPage('dashboardPage'); document.getElementById('doctors').scrollIntoView()">Find Doctors</a>
+        <a onclick="showPage('appointmentsPage'); loadMyAppointments()">Appointments</a>
+        <a onclick="openNotificationsPage()">Notifications</a>
+    </nav>
+
+    <button class="notification-bell" id="notificationBell"
+            onclick="openNotificationsPage()" style="display:none;">
+        🔔
+        <span class="notification-count" id="notificationCount"
+              style="display:none;">0</span>
+    </button>
+
+    <button class="login-btn" id="loginButton" onclick="handleLoginButton()">
+        Login / Sign Up
+    </button>
+</header>
+
+<!-- PUBLIC HOMEPAGE -->
+<div id="publicPage" class="page-view active">
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Your Health, Our Priority</h1>
+            <p>
+                Welcome to Healthcare 360. Find trusted doctors,
+                schedule appointments and manage your healthcare
+                journey in one convenient place.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="openAuth()">
+                    Get Started
+                </button>
+                <button class="secondary-btn" onclick="showPage('aboutPage')">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section id="specialties">
+        <div class="section-heading">
+            <h2>Our Specialties</h2>
+            <p>Healthcare services to support your well-being.</p>
+        </div>
+
+        <div class="specialty-grid">
+            <div class="specialty-card">
+                <div class="emoji">❤️</div>
+                <h3>Cardiology</h3>
+                <p>Heart health and cardiac care.</p>
+            </div>
+
+            <div class="specialty-card">
+                <div class="emoji">🧠</div>
+                <h3>Neurology</h3>
+                <p>Brain and nervous system care.</p>
+            </div>
+
+            <div class="specialty-card">
+                <div class="emoji">🦴</div>
+                <h3>Orthopedics</h3>
+                <p>Bone, joint and muscle care.</p>
+            </div>
+
+            <div class="specialty-card">
+                <div class="emoji">👶</div>
+                <h3>Pediatrics</h3>
+                <p>Healthcare for children.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- PATIENT DASHBOARD -->
+<div id="dashboardPage" class="page-view">
+
+    <div class="dashboard-welcome">
+        <h1>Welcome to Healthcare 360</h1>
+        <p>Manage your appointments and find the right doctor for your needs.</p>
+    </div>
+
+    <div class="quick-actions">
+        <div class="quick-card">
+            <h3>Find a Doctor</h3>
+            <p>Browse doctors and choose the right specialist.</p>
+            <button class="primary-btn" onclick="document.getElementById('doctors').scrollIntoView()">
+                Find Doctors
+            </button>
+        </div>
+
+        <div class="quick-card">
+            <h3>My Appointments</h3>
+            <p>View and manage your scheduled appointments.</p>
+            <button class="primary-btn" onclick="showPage('appointmentsPage'); loadMyAppointments()">
+                View Appointments
+            </button>
+        </div>
+
+        <div class="quick-card">
+            <h3>Notifications</h3>
+            <p>Check your appointment notifications.</p>
+            <button class="primary-btn" onclick="openNotificationsPage()">
+                View Notifications
+            </button>
+        </div>
+    </div>
+
+    <section id="doctors">
+        <div class="section-heading">
+            <h2>Find Your Doctor</h2>
+            <p>Choose a doctor and book your appointment.</p>
+        </div>
+
+        <div class="doctor-search">
+            <input type="text" id="doctorSearch"
+                   placeholder="Search by doctor name or specialization">
+            <button class="primary-btn" onclick="searchDoctors()">Search</button>
+        </div>
+
+        <div class="doctor-grid" id="doctorList">
+            <p>Loading doctors...</p>
+        </div>
+    </section>
+</div>
+
+<!-- BOOKING PAGE -->
+<div id="bookingPage" class="page-view">
+    <div class="content-container">
+        <div class="booking-panel">
+            <h2>Book Your Appointment</h2>
+            <p id="bookingDoctorName" style="margin-bottom:20px;color:#64748b;"></p>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="appointmentDate">Appointment Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentReason">Reason for Appointment</label>
+                    <textarea id="appointmentReason" rows="4"
+                              placeholder="Describe your health concern"
+                              required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="bookingSubmit">
+                        Continue to Payment
+                    </button>
+
+                    <button type="button" class="secondary-btn"
+                            onclick="closeBooking()">
+                        Back
+                    </button>
+                </div>
+
+                <p id="bookingMessage" class="message"></p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- APPOINTMENTS PAGE -->
+<div id="appointmentsPage" class="page-view">
+    <div class="content-container">
+        <div class="page-heading">
+            <h1>My Appointments</h1>
+            <p>View and manage your appointments.</p>
+        </div>
+
+        <button class="secondary-btn" onclick="loadMyAppointments()">
+            Refresh Appointments
+        </button>
+
+        <div id="appointmentsList" style="margin-top:25px;">
+            <p class="empty-message">Loading appointments...</p>
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICATIONS PAGE -->
+<div id="notificationsPage" class="page-view">
+    <div class="content-container">
+        <div class="page-heading">
+            <h1>My Notifications</h1>
+            <p>Stay updated with your healthcare activity.</p>
+        </div>
+
+        <button class="secondary-btn" onclick="loadMyNotifications()">
+            Refresh Notifications
+        </button>
+
+        <div id="notificationsList" style="margin-top:25px;">
+            <p class="empty-message">Loading notifications...</p>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="aboutPage" class="page-view">
+    <div class="about-banner">
+        <h1>About Healthcare 360</h1>
+        <p>
+            Healthcare 360 is designed to make healthcare management
+            simple and convenient. Patients can find doctors, book
+            appointments, manage their schedules and receive notifications
+            through one platform.
+        </p>
+    </div>
+</div>
+
+<footer>
+    © 2026 Healthcare 360. All rights reserved.
+</footer>
+
+<!-- LOGIN / REGISTER MODAL -->
+<div class="modal" id="authModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeAuth()">×</button>
+
+        <h2 id="authTitle">Patient Login</h2>
+
+        <form id="authForm">
+            <div class="form-group" id="nameGroup" style="display:none;">
+                <label for="authName">Full Name</label>
+                <input type="text" id="authName" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label for="authEmail">Email Address</label>
+                <input type="email" id="authEmail"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="authPassword">Password</label>
+                <input type="password" id="authPassword"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="primary-btn"
+                    id="authSubmit" style="width:100%;">
+                Login
+            </button>
+
+            <p id="authMessage" class="message"></p>
+        </form>
+
+        <div class="auth-switch">
+            <span id="authSwitchText">Don't have an account?</span>
+            <span onclick="toggleAuthMode()" id="authSwitchButton">Sign Up</span>
+        </div>
+    </div>
+</div>
+
+<script>
+// ======================================
+// API CONFIGURATION
+// ======================================
+
+const AUTH_API = "http://localhost:3001";
+const DOCTOR_API = "http://localhost:3002";
+const APPOINTMENT_API = "http://localhost:3003";
+const PAYMENT_API = "http://localhost:3004";
+const NOTIFICATION_API = "http://localhost:3005";
+
+let allDoctors = [];
+let selectedDoctor = null;
+let isRegisterMode = false;
+let totalNotifications = 0;
+let seenNotifications = Number(
+    localStorage.getItem("healthcareSeenNotifications") || 0
+);
+
+// ======================================
+// COMMON HELPERS
+// ======================================
+
+function getToken() {
+    return localStorage.getItem("healthcareToken");
+}
+
+function showMessage(elementId, message, success = false) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.color = success ? "#118b55" : "#d32f2f";
+}
+
+function showPage(pageId) {
+    if (!getToken() &&
+        !["publicPage", "aboutPage"].includes(pageId)) {
+        openAuth();
+        return;
+    }
+
+    document.querySelectorAll(".page-view").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const page = document.getElementById(pageId);
+
+    if (page) {
+        page.classList.add("active");
+    }
+
+    window.scrollTo(0, 0);
+}
+
+function updateNavigation() {
+    const loggedIn = Boolean(getToken());
+
+    document.getElementById("publicNav").style.display =
+        loggedIn ? "none" : "flex";
+
+    document.getElementById("patientNav").style.display =
+        loggedIn ? "flex" : "none";
+
+    document.getElementById("notificationBell").style.display =
+        loggedIn ? "inline-block" : "none";
+
+    document.getElementById("loginButton").textContent =
+        loggedIn ? "Logout" : "Login / Sign Up";
+
+    if (!loggedIn) {
+        document.getElementById("notificationCount").style.display = "none";
+    }
+}
+
+function handleLoginButton() {
+    if (getToken()) {
+        logout();
+    } else {
+        openAuth();
+    }
+}
+
+// ======================================
+// AUTHENTICATION
+// ======================================
+
+function openAuth() {
+    if (getToken()) {
+        showPage("dashboardPage");
+        return;
+    }
+
+    document.getElementById("authModal").classList.add("show");
+    showMessage("authMessage", "");
+}
+
+function closeAuth() {
+    document.getElementById("authModal").classList.remove("show");
+}
+
+function toggleAuthMode() {
+    isRegisterMode = !isRegisterMode;
+
+    document.getElementById("authTitle").textContent =
+        isRegisterMode ? "Create Your Account" : "Patient Login";
+
+    document.getElementById("authSubmit").textContent =
+        isRegisterMode ? "Register" : "Login";
+
+    document.getElementById("nameGroup").style.display =
+        isRegisterMode ? "block" : "none";
+
+    document.getElementById("authName").required = isRegisterMode;
+
+    document.getElementById("authSwitchText").textContent =
+        isRegisterMode ? "Already have an account?" : "Don't have an account?";
+
+    document.getElementById("authSwitchButton").textContent =
+        isRegisterMode ? "Login" : "Sign Up";
+
+    showMessage("authMessage", "");
+}
+
+document.getElementById("authForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const name = document.getElementById("authName").value.trim();
+
+    const endpoint = isRegisterMode ? "/register" : "/login";
+
+    const payload = isRegisterMode
+        ? { name, email, password }
+        : { email, password };
+
+    try {
+        const response = await fetch(AUTH_API + endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Authentication failed");
+        }
+
+        if (isRegisterMode) {
+            showMessage("authMessage",
+                "Registration successful. Please log in.", true);
+
+            toggleAuthMode();
+            document.getElementById("authPassword").value = "";
+            return;
+        }
+
+        const token = data.token || data.accessToken;
+
+        if (!token) {
+            throw new Error("Login response did not contain an authentication token.");
+        }
+
+        localStorage.setItem("healthcareToken", token);
+
+        closeAuth();
+        updateNavigation();
+        
+
+        showPage("dashboardPage");
+
+        loadDoctors();
+        loadMyAppointments();
+        loadMyNotifications();
+
+    } catch (error) {
+        showMessage("authMessage", error.message);
+    }
+});
+
+function logout() {
+    localStorage.removeItem("healthcareToken");
+
+    notificationsViewed = false;
+    selectedDoctor = null;
+
+    document.getElementById("appointmentsList").innerHTML = "";
+    document.getElementById("notificationsList").innerHTML = "";
+
+    updateNavigation();
+    showPage("publicPage");
+}
+
+// ======================================
+// DOCTOR LIST
+// ======================================
+
+async function loadDoctors() {
+    const doctorList = document.getElementById("doctorList");
+
+    doctorList.innerHTML = "<p>Loading doctors...</p>";
+
+    try {
+        const response = await fetch(DOCTOR_API + "/doctors");
+
+        if (!response.ok) {
+            throw new Error("Unable to load doctors");
+        }
+
+        const data = await response.json();
+
+        allDoctors = Array.isArray(data)
+            ? data
+            : data.doctors || data.rows || [];
+
+        displayDoctors(allDoctors);
+
+    } catch (error) {
+        doctorList.innerHTML =
+            '<p class="empty-message">Unable to load doctors. Please check the Doctor Service.</p>';
+
+        console.error("Doctor loading error:", error);
+    }
+}
+
+function displayDoctors(doctors) {
+    const doctorList = document.getElementById("doctorList");
+
+    if (!doctors.length) {
+        doctorList.innerHTML =
+            '<p class="empty-message">No doctors found.</p>';
+        return;
+    }
+
+    doctorList.innerHTML = "";
+
+    doctors.forEach(doctor => {
+        const card = document.createElement("div");
+        card.className = "doctor-card";
+
+        const name = doctor.name || doctor.doctor_name || "Doctor";
+        const specialization =
+            doctor.specialization || doctor.specialty || "General Physician";
+
+        const experience = doctor.experience || doctor.experience_years;
+        const id = doctor.id || doctor.doctor_id;
+
+        card.innerHTML = `
+            <div class="doctor-avatar">👨‍⚕️</div>
+            <h3>${escapeHTML(name)}</h3>
+            <p>${escapeHTML(specialization)}</p>
+            ${experience ? `<p>Experience: ${escapeHTML(String(experience))} years</p>` : ""}
+            <button class="primary-btn" type="button">Book Appointment</button>
+        `;
+
+        card.querySelector("button").addEventListener("click", () => {
+            openBooking({ ...doctor, id });
+        });
+
+        doctorList.appendChild(card);
+    });
+}
+
+function searchDoctors() {
+    const search = document.getElementById("doctorSearch")
+        .value.toLowerCase().trim();
+
+    const filtered = allDoctors.filter(doctor => {
+        const name = (doctor.name || doctor.doctor_name || "").toLowerCase();
+        const specialization =
+            (doctor.specialization || doctor.specialty || "").toLowerCase();
+
+        return name.includes(search) || specialization.includes(search);
+    });
+
+    displayDoctors(filtered);
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// ======================================
+// APPOINTMENT BOOKING
+// ======================================
+
+function openBooking(doctor) {
+    if (!getToken()) {
+        openAuth();
+        return;
+    }
+
+    selectedDoctor = doctor;
+
+    document.getElementById("bookingDoctorName").textContent =
+        "Doctor: " + (doctor.name || doctor.doctor_name || "Selected Doctor");
+
+    document.getElementById("bookingForm").reset();
+    document.getElementById("bookingMessage").textContent = "";
+
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("appointmentDate").min = today;
+
+    showPage("bookingPage");
+}
+
+function closeBooking() {
+    showPage("dashboardPage");
+}
+
+document.getElementById("bookingForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    if (!selectedDoctor) {
+        showMessage("bookingMessage", "Please select a doctor.");
+        return;
+    }
+
+    const doctorId = selectedDoctor.id ||
+                     selectedDoctor.doctor_id;
+
+    const appointmentDate =
+        document.getElementById("appointmentDate").value;
+
+    const reason =
+        document.getElementById("appointmentReason").value.trim();
+
+    const submitButton = document.getElementById("bookingSubmit");
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Processing...";
+
+    try {
+        // STEP 1: CREATE APPOINTMENT
+
+        const appointmentResponse = await fetch(
+            APPOINTMENT_API + "/appointments",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + getToken()
+                },
+                body: JSON.stringify({
+                    doctorId,
+                    appointmentDate,
+                    reason
+                })
+            }
+        );
+
+        const appointmentData = await appointmentResponse.json();
+
+        if (!appointmentResponse.ok) {
+            throw new Error(
+                appointmentData.message || "Appointment creation failed"
+            );
+        }
+
+        const appointmentId =
+            appointmentData.appointment?.id ||
+            appointmentData.appointmentId ||
+            appointmentData.id;
+
+        if (!appointmentId) {
+            throw new Error("Appointment created, but appointment ID was not returned.");
+        }
+
+        // STEP 2: CREATE SIMULATED PAYMENT ORDER
+
+        const orderResponse = await fetch(
+            PAYMENT_API + "/payments/create-order",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + getToken()
+                },
+                body: JSON.stringify({
+                    appointmentId
+                })
+            }
+        );
+
+        const orderData = await orderResponse.json();
+
+        if (!orderResponse.ok) {
+            throw new Error(orderData.message || "Unable to create payment order");
+        }
+
+        const orderId =
+            orderData.order?.id ||
+            orderData.orderId ||
+            orderData.id;
+
+        if (!orderId) {
+            throw new Error("Payment order ID was not returned.");
+        }
+
+        // STEP 3: SIMULATE PAYMENT
+
+        const paymentChoice = confirm(
+            "Appointment created successfully.\n\n" +
+            "Click OK to simulate SUCCESS.\n" +
+            "Click Cancel to simulate FAILED payment."
+        );
+
+        const outcome = paymentChoice ? "SUCCESS" : "FAILED";
+
+        const paymentResponse = await fetch(
+            PAYMENT_API + "/payments/simulate",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + getToken()
+                },
+                body: JSON.stringify({
+                    orderId,
+                    outcome
+                })
+            }
+        );
+
+        const paymentData = await paymentResponse.json();
+
+        if (!paymentResponse.ok) {
+            throw new Error(paymentData.message || "Payment simulation failed");
+        }
+
+        alert(
+            outcome === "SUCCESS"
+                ? "Payment successful! Your appointment has been processed."
+                : "Payment failed. Please check your appointments."
+        );
+
+        document.getElementById("bookingForm").reset();
+
+        selectedDoctor = null;
+
+        showPage("appointmentsPage");
+
+        await loadMyAppointments();
+
+notificationsViewed = false;
+
+await loadMyNotifications();
+
+    } catch (error) {
+        showMessage("bookingMessage", error.message);
+        console.error("Booking error:", error);
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Continue to Payment";
+    }
+});
+
+// ======================================
+// MY APPOINTMENTS
+// ======================================
+
+async function loadMyAppointments() {
+    const list = document.getElementById("appointmentsList");
+
+    if (!getToken()) {
+        list.innerHTML = '<p class="empty-message">Please log in.</p>';
+        return;
+    }
+
+    list.innerHTML = '<p class="empty-message">Loading appointments...</p>';
+
+    try {
+        const response = await fetch(
+            APPOINTMENT_API + "/appointments/my",
+            {
+                headers: {
+                    "Authorization": "Bearer " + getToken()
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load appointments");
+        }
+
+        const appointments = Array.isArray(data)
+            ? data
+            : data.appointments || data.rows || [];
+
+        if (!appointments.length) {
+            list.innerHTML =
+                '<p class="empty-message">You have no appointments yet.</p>';
+            return;
+        }
+
+        list.innerHTML = "";
+
+        appointments.forEach(appointment => {
+            const doctorId = appointment.doctor_id ||
+                             appointment.doctorId;
+
+            const doctor = allDoctors.find(item =>
+                String(item.id || item.doctor_id) === String(doctorId)
+            );
+
+            const doctorName =
+                appointment.doctor_name ||
+                doctor?.name ||
+                doctor?.doctor_name ||
+                "Doctor";
+
+            const status = appointment.status || "PENDING";
+
+            const date = appointment.appointment_date ||
+                         appointment.appointmentDate ||
+                         appointment.date ||
+                         "Not specified";
+
+            const card = document.createElement("div");
+            card.className = "appointment-card";
+
+            card.innerHTML = `
+                <h3>${escapeHTML(doctorName)}</h3>
+                <p><strong>Date:</strong> ${escapeHTML(String(date))}</p>
+                <p><strong>Reason:</strong> ${escapeHTML(appointment.reason || "Not specified")}</p>
+                <p><strong>Appointment ID:</strong> ${escapeHTML(String(appointment.id || appointment.appointment_id || ""))}</p>
+                <span class="status">${escapeHTML(status)}</span>
+            `;
+
+            if (status.toUpperCase() === "PENDING") {
+                const cancelButton = document.createElement("button");
+
+                cancelButton.className = "danger-btn";
+                cancelButton.textContent = "Cancel Appointment";
+
+                cancelButton.addEventListener("click", () => {
+                    cancelAppointment(
+                        appointment.id || appointment.appointment_id
+                    );
+                });
+
+                card.appendChild(cancelButton);
+            }
+
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        list.innerHTML =
+            `<p class="empty-message">${escapeHTML(error.message)}</p>`;
+
+        console.error("Appointment error:", error);
+    }
+}
+
+async function cancelAppointment(id) {
+    if (!confirm("Are you sure you want to cancel this appointment?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            APPOINTMENT_API + "/appointments/" + encodeURIComponent(id) + "/cancel",
+            {
+                method: "PATCH",
+                headers: {
+                    "Authorization": "Bearer " + getToken()
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Cancellation failed");
+        }
+
+        alert("Appointment cancelled successfully.");
+
+        await loadMyAppointments();
+        await loadMyNotifications();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// ======================================
+// NOTIFICATIONS
+// ======================================
+
+function updateNotificationCount(count) {
+    const badge = document.getElementById("notificationCount");
+
+    badge.textContent = count;
+    badge.style.display = count > 0 ? "flex" : "none";
+}
+
+async function openNotificationsPage() {
+    if (!getToken()) {
+        openAuth();
+        return;
+    }
+
+    showPage("notificationsPage");
+
+    await loadMyNotifications();
+
+    // Mark all currently loaded notifications as viewed
+    seenNotifications = totalNotifications;
+
+    localStorage.setItem(
+    "healthcareSeenNotifications",
+    String(seenNotifications)
+);
+
+    updateNotificationCount(0);
+}
+
+async function loadMyNotifications() {
+    const list = document.getElementById("notificationsList");
+
+    if (!getToken()) {
+        list.innerHTML = '<p class="empty-message">Please log in.</p>';
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            NOTIFICATION_API + "/notifications",
+            {
+                headers: {
+                    "Authorization": "Bearer " + getToken()
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load notifications");
+        }
+
+        const notifications = data.notifications || [];
+
+totalNotifications = notifications.length;
+
+const unreadCount = Math.max(
+    totalNotifications - seenNotifications,
+    0
+);
+
+updateNotificationCount(unreadCount);
+        if (!notifications.length) {
+            list.innerHTML =
+                '<p class="empty-message">You have no notifications.</p>';
+            return;
+        }
+
+        list.innerHTML = "";
+
+        notifications.forEach(notification => {
+            const card = document.createElement("div");
+            card.className = "notification-card";
+
+            card.innerHTML = `
+                <h3>${escapeHTML(notification.subject || "Healthcare Notification")}</h3>
+                <p>${escapeHTML(notification.message || "No message available.")}</p>
+                <p><strong>Appointment ID:</strong>
+                    ${escapeHTML(String(notification.appointment_id || "N/A"))}
+                </p>
+                <p><strong>Status:</strong>
+                    ${escapeHTML(notification.status || "N/A")}
+                </p>
+                <p><strong>Date:</strong>
+                    ${escapeHTML(String(notification.created_at || "N/A"))}
+                </p>
+            `;
+
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        list.innerHTML =
+            `<p class="empty-message">${escapeHTML(error.message)}</p>`;
+
+        console.error("Notification error:", error);
+    }
+}
+
+// ======================================
+// APPLICATION STARTUP
+// ======================================
+
+function initializeApp() {
+    updateNavigation();
+
+    if (getToken()) {
+        showPage("dashboardPage");
+
+        loadDoctors();
+        loadMyAppointments();
+        loadMyNotifications();
+
+    } else {
+        showPage("publicPage");
+        loadDoctors();
+    }
+}
+
+initializeApp();
+
+</script>
+
+</body>
+</html>
